@@ -1,0 +1,943 @@
+/* ==========================================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GLOBAIS
+   ========================================================================== */
+
+/* Define a paleta de cores principal reutilizável em todo o site */
+:root {
+    --marrom: #39282C;
+    --amarelo: #F9DF8E;
+    --azul: #9CB7D3;
+}
+
+/* Configura a rolagem suave, o encaixe das seções na tela e o espaço para o menu fixo */
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 3.2rem;
+}
+
+/* Define a fonte clássica, o fundo escuro e a cor padrão dos textos da página */
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: var(--marrom);
+    color: var(--amarelo);
+}
+
+/* ==========================================================================
+   2. CAPA E MENU DE NAVEGAÇÃO
+   ========================================================================== */
+
+/* Estiliza a tela inicial ocupando 100% da altura com imagem do porto e degradês de fusão */
+.capa {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--amarelo);
+    background:
+        linear-gradient(to bottom, #39282C, transparent 15%),
+        linear-gradient(to top, #39282C, transparent 15%),
+        linear-gradient(rgba(57, 40, 44, 0.5), rgba(57, 40, 44, 0.85)),
+        url("../imagens/porto.png") center / cover no-repeat;
+    scroll-snap-align: start;
+}
+
+/* Alinha o logotipo à esquerda e o menu de links à direita no cabeçalho */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 24px 40px;
+}
+
+/* Define o tamanho do título principal no canto superior esquerdo */
+.logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Organiza os itens da lista de navegação lado a lado sem marcadores */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+/* Estiliza os links do menu removendo o sublinhado padrão */
+nav a {
+    color: var(--amarelo);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Muda a cor do link para azul claro ao passar o cursor */
+nav a:hover {
+    color: var(--azul);
+}
+
+/* Mantém o menu fixo no topo em telas maiores e cria uma barra marrom ao sair da capa */
+@media (min-width: 601px) {
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        box-sizing: border-box;
+        height: 3.2rem;
+        align-items: center;
+        padding: 0 40px;
+    }
+
+    .titulo {
+        padding-top: 70px;
+    }
+
+    /* Faixa marrom colada no topo da tela que dá fundo ao menu quando o usuário rola o site */
+    main::before,
+    footer::before {
+        content: "";
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 90;
+        height: 3.2rem;
+        margin-bottom: -3.2rem;
+        background: var(--marrom);
+    }
+}
+
+/* Centraliza verticalmente o título e o subtítulo dentro da capa */
+.titulo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 40px 60px;
+    max-width: 50rem;
+}
+
+/* Ajusta o tamanho do título principal (H1) de forma fluida conforme a largura da tela */
+h1 {
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1;
+}
+
+/* Estiliza o texto introdutório abaixo do título principal na capa */
+.titulo p {
+    margin: 16px 0 32px;
+    font-size: 1.4rem;
+    color: var(--azul);
+}
+
+/* ==========================================================================
+   3. ESTRUTURA GERAL DAS SEÇÕES E ELEMENTOS DE TEXTO/IMAGEM
+   ========================================================================== */
+
+/* Padroniza todas as seções para ocuparem a altura total da tela com espaçamento interno */
+.secao {
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 40px;
+    background: var(--marrom);
+    color: var(--amarelo);
+    scroll-snap-align: start;
+    border-bottom: 1px solid rgba(249, 223, 142, 0.1);
+}
+
+/* Inverte a ordem visual da seção Alfândega */
+section#alfandega {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+/* Container padrão que coloca texto à esquerda e imagem à direita */
+.secao-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Container invertido que coloca imagem à esquerda e texto à direita */
+.secao-container-1 {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Limita a largura máxima da coluna de texto para facilitar a leitura */
+.conteudo-texto {
+    flex: 1;
+    max-width: 36rem;
+}
+
+/* Define o tamanho responsivo dos títulos de cada seção (H2) */
+.secao h2 {
+    margin: 0 0 24px;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1;
+}
+
+/* Define o tamanho da fonte e o espaçamento entre linhas dos parágrafos */
+.secao p {
+    margin: 0 0 20px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* Cria o bloco de citação/destaque com barra vertical amarela e texto azul */
+.destaque {
+    padding-left: 16px;
+    border-left: 4px solid var(--amarelo);
+    font-weight: bold;
+    color: var(--azul);
+}
+
+/* Centraliza a figura e sua legenda dentro da coluna de imagem */
+.imagem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+
+/* Garante que as imagens não ultrapassem a largura do seu container */
+.imagem img {
+    max-width: 100%;
+    min-height: 100%;
+    display: block;
+}
+
+/* Cria uma moldura dourada ao redor das gravuras */
+.moldura {
+    padding: 16px;
+    border: 4px solid var(--amarelo);
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Estiliza as legendas (figcaption) em azul e itálico abaixo das imagens */
+.imagem figcaption {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--azul);
+    text-align: center;
+}
+
+/* ==========================================================================
+   4. SEÇÃO LEILÃO (#leilao)
+   ========================================================================== */
+
+/* Configura a gravura de fundo em tela cheia e alinha o conteúdo no topo da seção */
+#leilao {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 75px;
+    background:
+        linear-gradient(to bottom, #39282C 0%, rgba(74, 68, 49, 0.35) 12%, transparent 25%),
+        linear-gradient(to top, #39282C 0%, rgba(56, 51, 38, 0.85) 10%, rgba(56, 51, 38, 0.4) 20%, transparent 32%),
+        linear-gradient(rgba(56, 51, 38, 0.28), rgba(56, 51, 38, 0.12)),
+        url("../imagens/casa.valongo.png") center / cover no-repeat;
+}
+
+/* Centraliza em coluna única os textos da seção Leilão */
+#leilao .secao-container-2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+/* Sobe o bloco de texto para não cobrir os personagens na parte inferior da gravura */
+#leilao .conteudo-texto {
+    width: 100%;
+    max-width: 100%;
+    transform: translateY(-80px);
+}
+
+/* Adiciona uma linha dourada decorativa abaixo do título "Leilão" */
+#leilao .conteudo-texto h2 {
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e8c667;
+    min-width: 380px;
+}
+
+/* Centraliza os parágrafos e aproxima o espaçamento entre eles */
+#leilao .conteudo-texto p {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 12px auto;
+}
+
+/* Remove a borda lateral do destaque para manter a simetria centralizada */
+#leilao .conteudo-texto p.destaque {
+    border-left: none;
+    padding-left: 0;
+}
+
+/* Posiciona a gaveta retrátil da gravura no canto inferior direito */
+#leilao .aba-direita {
+    position: absolute;
+    right: 0;
+    bottom: 25px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+}
+
+/* Estiliza a etiqueta vertical clicável na borda direita */
+#leilao .aba-direita summary {
+    list-style: none;
+    cursor: pointer;
+    background-color: var(--marrom);
+    color: var(--amarelo);
+    border: 1px solid rgba(249, 223, 142, 0.45);
+    border-right: none;
+    padding: 16px 12px;
+    border-radius: 8px 0 0 8px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Esconde a setinha padrão do elemento <summary> no Chrome/Safari */
+#leilao .aba-direita summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Inverte as cores da etiqueta ao passar o mouse */
+#leilao .aba-direita summary:hover {
+    background-color: var(--amarelo);
+    color: var(--marrom);
+}
+
+/* Estiliza a caixa de texto que desliza da direita quando a aba é aberta */
+#leilao .aba-direita .aba-conteudo {
+    background-color: rgba(34, 24, 26, 0.94);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(249, 223, 142, 0.4);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    padding: 18px 22px;
+    width: 300px;
+    box-shadow: -8px 8px 24px rgba(0, 0, 0, 0.55);
+    animation: deslizarDireita 0.35s ease forwards;
+}
+
+/* Formata o parágrafo descritivo dentro da gaveta do Leilão */
+#leilao .aba-direita .aba-conteudo p {
+    margin: 0;
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--azul);
+}
+
+/* Destaca o título da obra em amarelo dentro da gaveta */
+#leilao .aba-direita .aba-conteudo strong {
+    color: var(--amarelo);
+    font-style: normal;
+}
+
+/* Animação de entrada suave da direita para a esquerda */
+@keyframes deslizarDireita {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================================================
+   5. SEÇÃO COMÉRCIO (#comercio)
+   ========================================================================== */
+
+/* Adiciona sombra projetada profunda na gravura da seção Comércio */
+#comercio .imagem img {
+    box-shadow: -20px 20px 10px rgb(24, 14, 14);
+}
+
+/* ==========================================================================
+   6. SEÇÃO VALONGO (#valongo)
+   ========================================================================== */
+
+/* Configura a gravura de fundo e posiciona o conteúdo na parte superior */
+#valongo {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 75px;
+    background:
+        linear-gradient(to bottom, #39282C 0%, rgba(56, 51, 38, 0.35) 12%, transparent 25%),
+        linear-gradient(to top, #39282C 0%, rgba(42, 38, 28, 0.85) 10%, rgba(42, 38, 28, 0.4) 20%, transparent 32%),
+        linear-gradient(rgba(42, 38, 28, 0.25), rgba(42, 38, 28, 0.15)),
+        url("../imagens/leilao.png") center / cover no-repeat;
+}
+
+/* Centraliza o container interno do Valongo */
+#valongo .secao-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Sobe o bloco de texto para a área do telhado da gravura */
+#valongo .conteudo-texto {
+    width: 100%;
+    max-width: 100%;
+    transform: translateY(-80px);
+}
+
+/* Centraliza o título "Valongo" */
+#valongo .conteudo-texto h2 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* Divide os dois parágrafos em duas colunas lado a lado */
+#valongo .colunas-valongo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* Cria um fundo escuro translúcido atrás do primeiro parágrafo para melhorar a leitura */
+#valongo .colunas-valongo p:first-child {
+    background-color: rgba(25, 22, 18, 0.65);
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin: 0;
+}
+
+/* Remove a margem inferior padrão do segundo parágrafo em destaque */
+#valongo .colunas-valongo p.destaque {
+    margin: 0;
+}
+
+/* Posiciona a gaveta retrátil da gravura no canto inferior esquerdo */
+#valongo .aba-esquerda {
+    position: absolute;
+    left: 0;
+    bottom: 65px;
+    z-index: 20;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+}
+
+/* Estiliza a etiqueta vertical clicável presa na borda esquerda */
+#valongo .aba-esquerda summary {
+    list-style: none;
+    cursor: pointer;
+    background-color: var(--marrom);
+    color: var(--amarelo);
+    border: 1px solid rgba(249, 223, 142, 0.45);
+    border-left: none;
+    padding: 16px 12px;
+    border-radius: 0 8px 8px 0;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Esconde a setinha padrão do <summary> no Chrome/Safari */
+#valongo .aba-esquerda summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Inverte as cores da etiqueta ao passar o mouse */
+#valongo .aba-esquerda summary:hover {
+    background-color: var(--amarelo);
+    color: var(--marrom);
+}
+
+/* Estiliza a caixa de descrição que desliza da esquerda ao clicar */
+#valongo .aba-esquerda .aba-conteudo {
+    background-color: rgba(34, 24, 26, 0.94);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(249, 223, 142, 0.4);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+    width: 300px;
+    box-shadow: 8px 8px 24px rgba(0, 0, 0, 0.55);
+    animation: deslizarEsquerda 0.35s ease forwards;
+}
+
+/* Formata o texto descritivo dentro da gaveta do Valongo */
+#valongo .aba-esquerda .aba-conteudo p {
+    margin: 0;
+    font-size: 0.95rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--azul);
+}
+
+/* Destaca o título da obra em amarelo */
+#valongo .aba-esquerda .aba-conteudo strong {
+    color: var(--amarelo);
+    font-style: normal;
+}
+
+/* Animação de deslizamento da esquerda para a direita */
+@keyframes deslizarEsquerda {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================================================
+   7. SEÇÃO ALIMENTAÇÃO (#alimentacao)
+   ========================================================================== */
+
+/* Organiza texto e imagem em grid dando leve destaque maior à gravura */
+#alimentacao .secao-container {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* Adiciona linha dourada abaixo do título "Alimentação" */
+#alimentacao .conteudo-texto h2 {
+    position: relative;
+    padding-bottom: 12px;
+    margin-bottom: 28px;
+    border-bottom: 2px solid #e8c667;
+}
+
+/* Prepara a moldura para receber a segunda borda deslocada */
+#alimentacao .moldura {
+    position: relative;
+    overflow: visible;
+}
+
+/* Cria uma segunda moldura fina deslocada por trás da imagem */
+#alimentacao .moldura::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: -14px;
+    bottom: -14px;
+    border: 1px solid rgba(232, 198, 103, 0.55);
+    z-index: 0;
+    transition: transform 0.4s ease;
+    pointer-events: none;
+}
+
+/* Mantém a imagem à frente da borda decorativa com transição suave */
+#alimentacao .moldura img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Move a borda traseira ao passar o mouse sobre a gravura */
+#alimentacao .moldura:hover::before {
+    transform: translate(-6px, -6px);
+}
+
+/* Move levemente a imagem na direção oposta ao passar o mouse */
+#alimentacao .moldura:hover img {
+    transform: translate(4px, 4px);
+}
+
+/* ==========================================================================
+   8. SEÇÃO SAÚDE (#saude)
+   ========================================================================== */
+
+/* Configura a gravura de fundo e posiciona o texto na faixa escura superior */
+#saude {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 85px;
+    background:
+        linear-gradient(to bottom, #39282C 0%, rgba(45, 36, 32, 0.85) 28%, rgba(45, 36, 32, 0.25) 55%, transparent 70%),
+        linear-gradient(to top, #39282C 0%, rgba(57, 40, 44, 0.5) 10%, transparent 22%),
+        url("../imagens/Batuque.jpg") center / cover no-repeat;
+}
+
+/* Centraliza o container da seção Saúde */
+#saude .secao-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* Coloca o título "Saúde" à esquerda e os parágrafos à direita em duas colunas */
+#saude .conteudo-texto {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 30px;
+    align-items: start;
+    width: 100%;
+    max-width: 100%;
+    transform: translateY(-10px);
+}
+
+/* Remove margens extras do título na grade */
+#saude .conteudo-texto h2 {
+    margin: 0;
+}
+
+/* Ajusta o espaçamento entre os parágrafos da coluna direita */
+#saude .texto-saude p {
+    margin-bottom: 14px;
+}
+
+/* Posiciona a gaveta retrátil centralizada verticalmente na borda direita */
+#saude .aba-lateral {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+}
+
+/* Estiliza a etiqueta vertical clicável na borda direita */
+#saude .aba-lateral summary {
+    list-style: none;
+    cursor: pointer;
+    background-color: var(--marrom);
+    color: var(--amarelo);
+    border: 1px solid rgba(249, 223, 142, 0.45);
+    border-right: none;
+    padding: 16px 12px;
+    border-radius: 8px 0 0 8px;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Esconde a setinha padrão do <summary> */
+#saude .aba-lateral summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Inverte as cores da etiqueta ao passar o mouse */
+#saude .aba-lateral summary:hover {
+    background-color: var(--amarelo);
+    color: var(--marrom);
+}
+
+/* Estiliza a caixa de conteúdo da gaveta lateral na seção Saúde */
+#saude .aba-conteudo {
+    background-color: rgba(34, 24, 26, 0.94);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(249, 223, 142, 0.4);
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    padding: 22px 26px;
+    width: 310px;
+    box-shadow: -8px 8px 24px rgba(0, 0, 0, 0.55);
+    animation: deslizarAba 0.35s ease forwards;
+}
+
+/* Ajusta o tamanho da citação dentro da gaveta */
+#saude .aba-conteudo p.destaque {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Animação de entrada da gaveta da seção Saúde */
+@keyframes deslizarAba {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==========================================================================
+   9. SEÇÃO RELATOS (#relatos) - CARTÃO INTERATIVO 3D
+   ========================================================================== */
+
+/* Divide a seção Relatos em duas colunas: texto à esquerda e cartão interativo à direita */
+#relatos .secao-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* Define a profundidade 3D e a altura do cartão interativo */
+#relatos .cartao-contraste {
+    perspective: 1000px;
+    height: 300px;
+    cursor: pointer;
+}
+
+/* Prepara o container interno que vai girar 180 graus */
+#relatos .cartao-interno {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Gira o cartão ao passar o mouse por cima */
+#relatos .cartao-contraste:hover .cartao-interno {
+    transform: rotateY(180deg);
+}
+
+/* Estiliza ambos os lados do cartão e esconde a face que estiver virada para trás */
+#relatos .cartao-frente,
+#relatos .cartao-verso {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Define o visual dourado da frente do cartão (olhar turístico) */
+#relatos .cartao-frente {
+    background: linear-gradient(135deg, rgba(249, 223, 142, 0.1), rgba(25, 18, 20, 0.9));
+    border: 1px solid rgba(249, 223, 142, 0.4);
+    border-left: 4px solid var(--amarelo);
+}
+
+/* Define o visual azulado do verso do cartão (relato cruel) já rotacionado em 180 graus */
+#relatos .cartao-verso {
+    background: linear-gradient(135deg, rgba(156, 183, 211, 0.14), rgba(20, 15, 18, 0.95));
+    border: 1px solid rgba(156, 183, 211, 0.45);
+    border-left: 4px solid var(--azul);
+    transform: rotateY(180deg);
+}
+
+/* Formata o pequeno rótulo superior dentro do cartão */
+#relatos .etiqueta {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--azul);
+    margin-bottom: 14px;
+}
+
+/* Estiliza a frase citada na frente do cartão */
+#relatos blockquote {
+    margin: 0 0 16px;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--amarelo);
+}
+
+/* Muda a cor da citação para branco no verso do cartão para dar mais contraste */
+#relatos .cartao-verso blockquote {
+    color: #ffffff;
+}
+
+/* Estiliza o nome do autor da citação */
+#relatos .autor {
+    margin: 0;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--azul);
+}
+
+/* Posiciona a instrução de interação no rodapé do cartão */
+#relatos .dica {
+    margin-top: auto;
+    font-size: 0.8rem;
+    color: rgba(249, 223, 142, 0.65);
+}
+
+/* ==========================================================================
+   10. RODAPÉ E BOTÃO DE VOLTAR AO TOPO
+   ========================================================================== */
+
+/* Impede que a faixa marrom do menu fixo cubra a imagem do papel rasgado no rodapé */
+footer::before {
+    display: none !important;
+}
+
+/* Estiliza o rodapé com a textura de papel antigo em largura total */
+footer {
+    position: relative;
+    background-image: url("../imagens/old_papel_sem_fundo (1).png");
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+    color: var(--marrom);
+    min-height: 240px;
+    padding: 95px 40px 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+}
+
+/* Define o texto do rodapé em marrom escuro para contrastar com o papel claro */
+footer p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* Estiliza o botão arredondado "Voltar ao início" */
+.btn-topo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--marrom);
+    color: var(--amarelo) !important;
+    border: 2px solid var(--marrom);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 16px rgba(57, 40, 44, 0.35);
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito de elevação e inversão de cores ao passar o mouse no botão */
+.btn-topo:hover {
+    background-color: transparent;
+    color: var(--marrom) !important;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(57, 40, 44, 0.25);
+}
+
+/* ==========================================================================
+   11. RESPONSIVIDADE (TABLETS E CELULARES)
+   ========================================================================== */
+
+/* Ajusta layouts de duas colunas e elementos deslocados em telas menores que 900px */
+@media (max-width: 900px) {
+    /* Empilha texto e imagem verticalmente */
+    .secao-container,
+    .secao-container-1 {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Transforma os grids de 2 colunas em 1 coluna única */
+    #valongo .colunas-valongo,
+    #alimentacao .secao-container,
+    #saude .conteudo-texto,
+    #relatos .secao-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    /* Remove o deslocamento vertical para evitar corte de texto no celular */
+    #leilao .conteudo-texto,
+    #valongo .conteudo-texto,
+    #saude .conteudo-texto {
+        transform: none;
+    }
+
+    /* Evita que a linha inferior do título Leilão ultrapasse a largura da tela */
+    #leilao .conteudo-texto h2 {
+        min-width: auto;
+        width: 100%;
+    }
+
+    /* Reduz a largura das gavetas laterais para caberem confortavelmente na tela */
+    #leilao .aba-direita .aba-conteudo,
+    #valongo .aba-esquerda .aba-conteudo,
+    #saude .aba-conteudo {
+        width: 230px;
+    }
+}
+
+/* Ajustes finos de espaçamento para celulares pequenos (até 600px) */
+@media (max-width: 600px) {
+    /* Empilha logotipo e links do menu no topo */
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    /* Reduz o espaçamento lateral do título da capa */
+    .titulo {
+        padding: 0 20px 40px;
+    }
+
+    /* Reduz o espaçamento interno das seções no celular */
+    .secao {
+        padding: 56px 20px;
+    }
+}
